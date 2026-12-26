@@ -145,6 +145,8 @@ The following Windows measurements use models already present in the Hugging Fac
 
 The hosted profile uses FP32 ONNX to avoid assuming an AVX2 instruction set for the hosted build. The 1.5B Qwen local ranking process was observed using about 3.6 GB of resident memory in Stage 5, and the Windows RAG generation medians were 27.0–29.2 seconds in Stage 4. Those are separate measurements from the five ONNX queries above.
 
+A clean Linux Python 3.12 container with two CPUs and a 1.5 GiB memory limit passed the hosted Streamlit checks for comparison, private refunds, and a budget-plus-capacity recommendation. The app test process peaked at about 431 MiB RSS. See the [release assets](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v1.0.0) for the benchmark table, charts, and adapter bundle.
+
 ### Project discussion
 
 [Architecture diagram](docs/architecture.md) · [University discussion notes](docs/project-discussion.md)
