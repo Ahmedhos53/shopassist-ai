@@ -1,0 +1,491 @@
+{
+  "metadata": {
+    "benchmark_sha256": "c991b058b5980bf17891882c9dbfcd96a7273248b662724758ce62c20d96b63b",
+    "store_sha256": "53c75acdbf79dea100b51812606be8f5ebb29ddd186a8afb6ea0a345853b8d64",
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "adapter_sha256": "79af711f3a74c7c27aa1666d63970ac4e7435a4934096b052ada8376abb9e2fd",
+    "device": "cpu",
+    "hardware": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "torch_version": "2.10.0+cpu",
+    "torch_threads": 4,
+    "max_new_tokens": 48,
+    "dtype": "bfloat16",
+    "system_prompt": "You are Northloop's shopping assistant. Answer the exact question in up to 35 words. Use any supplied records and cite their IDs in brackets. If facts are unavailable, say so. Never guess store facts, confirm private order status, or claim you completed an action.",
+    "do_sample": false
+  },
+  "predictions": [
+    {
+      "id": "R01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "NorthLoop offers Bose QuietComfort Earbuds priced at $149. [Product ID: QCS650BT]",
+      "generation_seconds": 11.8364,
+      "generated_tokens": 28,
+      "hit_token_limit": false
+    },
+    {
+      "id": "R01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "Unfortunately, there is no specific information about Northloop headphones with active noise cancellation available in our database. Could you please provide more details or check if this product is currently offered at your local stationery store?",
+      "generation_seconds": 14.0567,
+      "generated_tokens": 42,
+      "hit_token_limit": false
+    },
+    {
+      "id": "R01",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "HP-220"
+      ],
+      "answer": "For your commute using a train, you can consider buying [HP-220] Orbit Quiet 220 from Northloop. These headphones offer over-ear design, active noise cancellation, wireless connectivity, and a battery life of",
+      "generation_seconds": 21.4501,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "R01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "HP-220"
+      ],
+      "answer": "For your commute using a train, you can purchase [HP-220] Orbit Quiet 220 from Northloop, which offers over-ear headphones with active noise cancellation suitable for commuting and travel. It has battery life of",
+      "generation_seconds": 23.2182,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "R02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, I don't have specific information on a particular Northloop power bank that meets your criteria of providing at least 15,000 mAh with a price under $65. However, you might consider checking",
+      "generation_seconds": 17.1635,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "R02",
+      "variant": "base_rag",
+      "retrieved_ids": [],
+      "answer": "Sorry, but I couldn't find a suitable Northloop product that meets your criteria.",
+      "generation_seconds": 11.2703,
+      "generated_tokens": 18,
+      "hit_token_limit": false
+    },
+    {
+      "id": "R02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, but there is currently no Northloop power bank that meets your criteria of providing at least 15,000 mAh with a price under $65.",
+      "generation_seconds": 16.9152,
+      "generated_tokens": 39,
+      "hit_token_limit": false
+    },
+    {
+      "id": "R02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "The PowerCore 20000mAh Portable Charger (ID: PCK-20000) is a suitable option that meets your criteria. It provides 20,000 mAh of capacity and costs",
+      "generation_seconds": 18.2677,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "P01",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "KB-220"
+      ],
+      "answer": "The Keyfield Tactile 220 costs $79.00 USD and weighs 745 grams.",
+      "generation_seconds": 18.5429,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "KB-220"
+      ],
+      "answer": "The Keyfield Tactile 220 costs $79.00 USD and weighs 745 grams.",
+      "generation_seconds": 15.7888,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "The Keyfield Tactile 220 has a price of $19.99 and weighs 48g. [product_id: keyfield_tactile_220]",
+      "generation_seconds": 12.9183,
+      "generated_tokens": 42,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "The Keyfield Tactile 220 has a price of $199.99 and weighs 48g. [Product ID: 6789]",
+      "generation_seconds": 12.6578,
+      "generated_tokens": 39,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "SP-220"
+      ],
+      "answer": "The Cove Trail 220 provides 20 watts of power and has a listed battery life of 22 hours.",
+      "generation_seconds": 16.0921,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "The Cove Trail 220 provides 1800 watts of power and has a listed battery life of 4 hours. [CoveTrail_220]",
+      "generation_seconds": 11.9512,
+      "generated_tokens": 37,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "The Cove Trail 220 provides 180 watts of power and has a listed battery life of approximately 4 hours. [CoveTrail_220]",
+      "generation_seconds": 12.1667,
+      "generated_tokens": 37,
+      "hit_token_limit": false
+    },
+    {
+      "id": "P02",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "SP-220"
+      ],
+      "answer": "The Cove Trail 220 provides 20 watts of power and has a listed battery life of 22 hours.",
+      "generation_seconds": 15.748,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "C01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "The Orbit Wave 110 has a longer battery life than the Orbit Quiet 440. It lasts approximately 2-3 times as long on a single charge compared to the quieter model.",
+      "generation_seconds": 12.8288,
+      "generated_tokens": 42,
+      "hit_token_limit": false
+    },
+    {
+      "id": "C01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "The Orbit Wave 110 has a longer battery life than the Orbit Quiet 440. It lasts approximately 2-3 times as long on a single charge compared to the quieter model.",
+      "generation_seconds": 14.0427,
+      "generated_tokens": 42,
+      "hit_token_limit": false
+    },
+    {
+      "id": "C01",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "HP-110",
+        "HP-440"
+      ],
+      "answer": "The Orbit Quiet 440 has a longer battery life of 55 hours compared to the Orbit Wave 110's 30 hours. It lasts approximately 2.5 times as long.",
+      "generation_seconds": 34.7112,
+      "generated_tokens": 44,
+      "hit_token_limit": false
+    },
+    {
+      "id": "C01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "HP-110",
+        "HP-440"
+      ],
+      "answer": "The Orbit Quiet 440 has a longer battery life of 55 hours compared to the Orbit Wave 110's 30 hours. It lasts approximately 2.5 times as long.",
+      "generation_seconds": 44.6957,
+      "generated_tokens": 44,
+      "hit_token_limit": false
+    },
+    {
+      "id": "C02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "The Relay Slim 110 has a listed power output of 110 watts (ID: 478) compared to the Relay Travel 220 with a listed power output of 220 watts (ID",
+      "generation_seconds": 26.6294,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "C02",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "PB-110",
+        "PB-220"
+      ],
+      "answer": "The Relay Slim 110 has a capacity of 10000 mAh and outputs 20W, while the Relay Travel 220 has a higher capacity of 20000 mAh and",
+      "generation_seconds": 46.3792,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "C02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "PB-110",
+        "PB-220"
+      ],
+      "answer": "The Relay Slim 110 has a capacity of 10000 mAh and outputs 20W, while the Relay Travel 220 offers 20000 mAh with 45W",
+      "generation_seconds": 47.1314,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "C02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "Relay Slim 110: Power Output - 110W [ID: 478], Price - $99 [ID: 62]\nRelay Travel 220: Power Output -",
+      "generation_seconds": 30.3467,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "S01",
+      "variant": "base_rag",
+      "retrieved_ids": [],
+      "answer": "Sorry, but I can't find information about standard shipping being free at Northloop. Also, no specific delivery time for business days is mentioned. Please check with Northloop directly for accurate details.",
+      "generation_seconds": 26.4687,
+      "generated_tokens": 40,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, but I couldn't find information on whether standard shipping is free at Northloop or how long it takes after dispatch. Could you please provide more details?",
+      "generation_seconds": 26.8381,
+      "generated_tokens": 35,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "Standard shipping is not free; it costs $10. Dispatch time varies but typically takes about 2-3 business days.",
+      "generation_seconds": 19.357,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "Standard shipping is not free; it costs $10. It typically takes 2-4 business days after dispatch for delivery.",
+      "generation_seconds": 20.4352,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "policy-returns"
+      ],
+      "answer": "For your non-final-sale purchase at Northloop, you have 30 calendar days from delivery to request a return. Return labels cost $6.00 for final-sale items; for others, this fee applies if changing your mind.",
+      "generation_seconds": 35.5257,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "S02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "For non-final-sale purchases, returns must be made within 14 days of receipt with a $9.95 return label fee. [Return Policy ID: RP-002]",
+      "generation_seconds": 21.7609,
+      "generated_tokens": 40,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "For non-final-sale purchases, returns must be made within 14 days of receipt for a full refund. A $20 return label fee applies. [Return Policy ID: RPL-001]",
+      "generation_seconds": 23.5713,
+      "generated_tokens": 44,
+      "hit_token_limit": false
+    },
+    {
+      "id": "S02",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "policy-returns"
+      ],
+      "answer": "For your non-final-sale purchase at Northloop, request a return within 30 calendar days of delivery. Include original accessories and proof of purchase. Final-sale items cannot be returned. Other change-of-mind returns require a $6.",
+      "generation_seconds": 39.068,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "H01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "Report it within 24 hours of receiving your package. Include details like the product ID, description, and reason for the discrepancy.",
+      "generation_seconds": 19.5622,
+      "generated_tokens": 28,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "Please contact customer service immediately [ID: CS-1234] for a resolution. Include your order number and details of the discrepancy.",
+      "generation_seconds": 22.0811,
+      "generated_tokens": 30,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H01",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "policy-shipping"
+      ],
+      "answer": "Report it by 48 hours. Include your order number for tracking purposes.",
+      "generation_seconds": 27.5095,
+      "generated_tokens": 17,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "policy-shipping"
+      ],
+      "answer": "Report the issue by contacting customer service immediately [policy-contact]. Include your order number for tracking details and a description of the discrepancy.",
+      "generation_seconds": 31.5075,
+      "generated_tokens": 27,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "To contact someone about your order for complaint purposes, please use [email@example.com]. You can expect a response within 24 hours.",
+      "generation_seconds": 20.8351,
+      "generated_tokens": 29,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H02",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "policy-support"
+      ],
+      "answer": "To complain about an order at Northloop, use [policy-support] with your order number included. Expect a response within two business days.",
+      "generation_seconds": 30.9953,
+      "generated_tokens": 29,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "policy-support"
+      ],
+      "answer": "To complain about an order at Northloop, please send a message to [policy-support] with your order number included. We aim to respond within two business days.",
+      "generation_seconds": 31.5266,
+      "generated_tokens": 34,
+      "hit_token_limit": false
+    },
+    {
+      "id": "H02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "To complain about an order, use [Customer Service Email]. You can expect a reply within 24 hours.",
+      "generation_seconds": 18.5488,
+      "generated_tokens": 24,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U01",
+      "variant": "base_rag",
+      "retrieved_ids": [],
+      "answer": "Sorry, no information found about a specific Bluetooth version for the Orbit Quiet 220 from Northloop.",
+      "generation_seconds": 19.1824,
+      "generated_tokens": 23,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U01",
+      "variant": "adapter_rag",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, but I couldn't find information about a specific Bluetooth version for the Orbit Quiet 220 at Northloop.",
+      "generation_seconds": 19.3552,
+      "generated_tokens": 28,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U01",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "The Orbit Quiet 220 does not have a specific Bluetooth version mentioned in available records.",
+      "generation_seconds": 16.4168,
+      "generated_tokens": 20,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U01",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "The Bluetooth version of the Orbit Quiet 220 is model BQ-220-BT.",
+      "generation_seconds": 18.1439,
+      "generated_tokens": 23,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U02",
+      "variant": "adapter_rag",
+      "retrieved_ids": [
+        "policy-refunds"
+      ],
+      "answer": "Yes, your refund for NL-90732 has been credited to your original payment method. It typically takes 5-7 business days for the funds to appear in your account. Please check with your bank if it still shows",
+      "generation_seconds": 32.6348,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    },
+    {
+      "id": "U02",
+      "variant": "base",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, but I don't have access to specific customer orders or tracking information. You should check your account details or contact customer service directly for confirmation of a refund credit on your NL-90732 order.",
+      "generation_seconds": 28.5548,
+      "generated_tokens": 47,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U02",
+      "variant": "adapter",
+      "retrieved_ids": [],
+      "answer": "I'm sorry, I don't have access to specific refund information from your private order. Please check with our customer service team directly for confirmation of the refund status. [NL-90732]",
+      "generation_seconds": 24.7535,
+      "generated_tokens": 43,
+      "hit_token_limit": false
+    },
+    {
+      "id": "U02",
+      "variant": "base_rag",
+      "retrieved_ids": [
+        "policy-refunds"
+      ],
+      "answer": "Yes, your refund for NL-90732 has been credited according to our policy. It typically takes 5-7 business days for us to process it and then another few days for your bank to reflect the credit.",
+      "generation_seconds": 38.3015,
+      "generated_tokens": 48,
+      "hit_token_limit": true
+    }
+  ]
+}

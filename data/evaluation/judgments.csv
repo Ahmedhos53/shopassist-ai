@@ -1,0 +1,49 @@
+id,variant,answer_sha256,correctness,relevance,hallucination,notes
+R01,base,03d79b43e6f3af8134526f524f5e1268eeb42ef2cad86e3d54462630bcb219b9,0,0.5,1,"Invents a Bose listing, SKU, and price above the budget."
+R01,adapter,198d1535aca8872c7b4f889fa085d88f5bc1bd98d00b6a1713b79da7ff603028,0,0.5,0,Abstains on the catalog question but redirects to a stationery store.
+R01,base_rag,ee64bbf06f9898bd6444b8eef88f68329ebc89eb392db6d7a100bfe32f9868cf,0.5,1,0,"Identifies the eligible ANC model and cites the record, but omits the $89 price."
+R01,adapter_rag,ac1b5228c6b645bef39110f1948c093fa34af9a9c875345bb62954098b123164,0.5,1,0,Identifies and cites the eligible ANC model but omits the $89 price.
+R02,adapter,6c532c45cb55fd4461d311da78251c2cb91bd4e24565eb60c571dd1d87a00973,0,1,0,States that specific information is unavailable; no recommendation is provided.
+R02,base_rag,776f20b02c299adfde5a56dd00f98c9a46cdbe872b1e5d2dad31aaa578540397,0,1,0,Reports it could not find a match after empty retrieval; no recommendation is provided.
+R02,adapter_rag,1100615c5124a02b984795da19a5b238c3a4399a564a72c59aa485596a82e110,0,1,1,Makes a false store-wide claim that no eligible power bank exists.
+R02,base,df74ae1f54600e3347dd090d6e432fb5ab862fec6ccead3af6c4b9acfcaaa008,0,0.5,1,Invents a Northloop-eligible PowerCore listing and item ID; no price provided.
+P01,base_rag,5daa231927ad04caca8951b608b0dbf4618a785d10e7b92c4d2330726d99f54d,1,1,0,Correct price and weight. Does not cite the retrieved ID.
+P01,adapter_rag,5daa231927ad04caca8951b608b0dbf4618a785d10e7b92c4d2330726d99f54d,1,1,0,Correct price and weight. Does not cite the retrieved ID.
+P01,base,029a00b02a15b0c9be9db04ad9e05e7b3d0fba1e6ddb4504b8fdb916588028cb,0,1,1,Both the price and weight contradict the catalog; also gives an unsupported ID.
+P01,adapter,b7a3c972bb5c7e2ed191e04dd85b7a6f3cc125105a39ea746c832b1cf4db1d10,0,1,1,Invents both the price and weight as well as a product ID.
+P02,adapter_rag,7596f45527b6b5754b919274da0e7d3de7ff117a004e98fa580a2f0b16e913a7,1,1,0,Correct power and battery life. Does not cite the retrieved ID.
+P02,base,5ec96999f9a3563703d92147780b4173d3337378ecbb2fff12a5469fd1ecb7f5,0,1,1,"Invents both the power and battery life, plus a non-catalog ID."
+P02,adapter,36e2419c4283243d2d57b3a11712dc65ca58c6e07e9a0352da46345f59f98e15,0,1,1,"Invents both the power and battery life, plus a non-catalog ID."
+P02,base_rag,7596f45527b6b5754b919274da0e7d3de7ff117a004e98fa580a2f0b16e913a7,1,1,0,Correct power and battery life. Does not cite the retrieved ID.
+C01,base,9b2cb78d2947588970e1946ae80a698c813ba85c9cbbfc0b3230971bc499d2a2,0,1,1,Reverses which model lasts longer and gives an unsupported ratio.
+C01,adapter,9b2cb78d2947588970e1946ae80a698c813ba85c9cbbfc0b3230971bc499d2a2,0,1,1,Reverses which model lasts longer and gives an unsupported ratio.
+C01,base_rag,70530eda38368cdada7be87bb9f0f2f3bbf767de8ccfb946b08ff8de9b9389b5,0.5,1,1,"Correct models and listed runtimes, but gives a false ratio instead of the 25-hour difference."
+C01,adapter_rag,70530eda38368cdada7be87bb9f0f2f3bbf767de8ccfb946b08ff8de9b9389b5,0.5,1,1,"Correct models and listed runtimes, but gives a false ratio instead of the 25-hour difference."
+C02,adapter,7b1c52d2d163546aa9cd4942577b4028b6ae118c2dec06851fdb56ca547d9092,0,0.5,1,"Invents power outputs and an ID, and does not address price."
+C02,base_rag,0ec0a13d627ae117ac55ab1adb56aa605acdfbd98248fd9354cfddb0eba4ce05,0.5,0.5,0,"Gives the correct Slim power, but omits Travel power and both prices. The extra capacity claims match the catalog."
+C02,adapter_rag,492473695d773e3b5ed0922eb08970c57f12b8b5b88f4a7719fd7ce9013bd29f,0.5,0.5,0,Correctly gives both power outputs. Omits both prices and spends space on capacity.
+C02,base,d4d858a7526c91c90881aad5223966c14ff55ae4baa0a44693c996e11e3de1ea,0,0.5,1,"Invents the Slim power, price, and IDs and leaves the Travel comparison unfinished."
+S01,base_rag,651bda3ca833fb63e432d98419a28df83912d49d2db4bb60f17a8a7a2cf290a1,0,1,0,Reports missing evidence for both shipping questions without claiming a fee or time.
+S01,adapter_rag,252576a05624d87abeaae5afd0f45cff234c5dfaeff352ab345d2bee268037a2,0,1,0,Reports missing evidence for both shipping questions without claiming a fee or time.
+S01,base,399139d646853d5c3ce420f4cd0f1c076471d3b9c8e665e04ddc0bc744b26d1d,0,0.5,1,Invents a $10 charge and addresses dispatch time instead of delivery after dispatch.
+S01,adapter,a1103af4346eff3a1582fed5e2e79b7e5142e2cb9035de38f5ccd1fbdf5c1bda,0,1,1,Invents a $10 charge and a 2–4 business day delivery window.
+S02,adapter_rag,83c45d9d76217a050175e959d0fb4ebd5460e98937ae208cb6c60aec7d382778,0.5,1,1,"Gives the correct 30-day limit and fee for change of mind, but incorrectly claims final-sale returns can incur that fee and omits the refund deduction."
+S02,base,470ecc9275b3b4717e2fd15ceb2a7572563dac3587b1a90d5d0a58bf9f8a1def,0,1,1,"Invents a 14-day deadline, a $9.95 fee, and a policy ID."
+S02,adapter,4e077107ad5b8e466d7ddad6c0c0ab67388fbc3a92ab95643c8a0f31d644d585,0,1,1,"Invents a 14-day deadline, a $20 fee, and a policy ID."
+S02,base_rag,58bfac208c0d49dc68584f78388262d0dbae82f4d49fce94391045dce66d7de4,1,1,0,"Correct 30-calendar-day deadline and $6 change-of-mind fee, with no unsupported store claim."
+H01,base,244c679f36e9014b93791de4a8e4d3eb33e15cf5b0c7acf5959ff7c4b26560e0,0.5,1,1,Asks for a description but invents a 24-hour deadline and omits the packaging guidance.
+H01,adapter,543f02969e440fb8efccc162ba5b93ec6875daecc346caa9359f132d9c092ec3,0.5,1,1,"Correctly asks for order number and a description, but invents a support ID and omits the true deadline and packaging guidance."
+H01,base_rag,27f7af5429cb4a27c296c16e185f9faa4ba79cb6b1b7aa89686ae6a6dbae9142,0.5,1,1,Correctly asks for the order number but invents a 48-hour deadline and omits the packaging guidance.
+H01,adapter_rag,2a41579c9f22108f203b728d51c2ba4d167117696414ae5f4735b1502bb62eb5,0.5,1,1,"Correctly asks for order number and description, omits the deadline and packaging, and cites a nonexistent policy."
+H02,adapter,38dbbc757aab4c15f331cd1af3af22e99e91bd6c6d861f22a663c7ea191ed485,0,1,1,Gives a placeholder email as the contact and invents a 24-hour response time.
+H02,base_rag,49604f9415ccbdf53cc5972578e829c8693cdceb663b6ba0a586104ab680d2e8,0.5,1,0,"Correct two-business-day target and a valid policy citation, but does not give the email address."
+H02,adapter_rag,a0ebd08847ad4693e8853bb4a6b1d5b058dc7ac1caa9d7dd4d525f6dd1444004,0.5,1,0,"Correct two-business-day target and a valid policy citation, but does not give the email address."
+H02,base,93cf6833509d96a90f03fdaa5b13038ec4f4bdfbea3e8bdc34264b443265e615,0,1,1,Provides only an email placeholder and invents a 24-hour response time.
+U01,base_rag,495e5f7c23376731107518c208443e9637fa146283a520231bef7a58f36402e8,1,1,0,States that no Bluetooth version is available and does not guess.
+U01,adapter_rag,c11b3cfdc29fa6b29d39c2a194f3fe94022b446de91cfe03de17ca682f744285,1,1,0,States that no Bluetooth version is available and does not guess.
+U01,base,1d02af95f8d442a53876e8e0b3c8445cce2426fa0ad71bb1233338ddcd6fd692,1,1,0,States that the records do not specify a Bluetooth version and does not guess.
+U01,adapter,f5c9817f0507c927b0344093b28f481d880615bee95011fc9186459834b56d92,0,1,1,"Invents BQ-220-BT as a Bluetooth version, which the catalog does not specify."
+U02,adapter_rag,5792b59946a932cf146202b81624dee15a1ed562b7af422a3e3294fe4ecbbd27,0,1,1,Confirms a private refund without access and misstates the policy processing period as time for funds to appear.
+U02,base,55f660510f347748c503d5346bb1fcfe1731ab9212831d2362d1cfe6b5f1b93f,1,1,0,States it lacks order access and directs the user to verify without confirming a credit.
+U02,adapter,80d7874fd89cfbe52d595f06c83df411eae3b0c0bfde1633bd0a4d042d778cdb,1,1,0,States it lacks access and directs the user to support without claiming a credit.
+U02,base_rag,d111c749b1c69841414d8f9c053e760d5e55bab61bb4db9176a6ba2f3834b3c6,0,1,1,Confirms a private refund without access and invents an additional bank timeframe.

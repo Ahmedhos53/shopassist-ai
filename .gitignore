@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+/data/prepared/
+/data/chroma/
+/outputs/
+/shopassist-stage1.zip
+/shopassist-stage2.zip
+.env

@@ -1,0 +1,6 @@
+chromadb==1.5.9
+huggingface-hub==0.36.2
+numpy==2.4.6
+onnxruntime==1.32.0
+streamlit==1.69.0
+tokenizers==0.22.2
