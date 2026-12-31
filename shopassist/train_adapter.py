@@ -30,12 +30,12 @@ SUPPORT_INTENTS = (
 SMOKE_PROMPT = "My order arrived with a cracked screen. How should I report the problem?"
 
 
-def sample_split(path, tokenizer, max_length, per_intent):
+def sample_split(path, tokenizer, max_length, per_intent, all_intents=False):
     grouped = defaultdict(list)
     with path.open(encoding="utf-8") as stream:
         for line in stream:
             row = json.loads(line)
-            if row["intent"] not in SUPPORT_INTENTS:
+            if not all_intents and row["intent"] not in SUPPORT_INTENTS:
                 continue
             messages = row["prompt"] + row["completion"]
             if any("{{" in message["content"] or "}}" in message["content"] for message in messages):
@@ -46,11 +46,13 @@ def sample_split(path, tokenizer, max_length, per_intent):
 
     rng = Random(SEED)
     rows = []
-    for intent in SUPPORT_INTENTS:
+    for intent in (sorted(grouped) if all_intents else SUPPORT_INTENTS):
         candidates = grouped[intent]
         if not candidates:
             raise ValueError(f"{path.name} has no eligible examples for {intent}.")
-        rows.extend(rng.sample(candidates, min(per_intent, len(candidates))))
+        rows.extend(candidates if all_intents else rng.sample(candidates, min(per_intent, len(candidates))))
+    if not rows:
+        raise ValueError(f"{path} has no eligible examples.")
     rng.shuffle(rows)
     counts = dict(sorted(Counter(row["intent"] for row in rows).items()))
     return Dataset.from_list([{"prompt": row["prompt"], "completion": row["completion"]} for row in rows]), counts
@@ -105,10 +107,16 @@ def main():
     parser.add_argument("--validation-per-intent", type=int, default=24)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--gradient-accumulation", type=int, default=8)
+    parser.add_argument("--max-length", type=int, default=384)
+    parser.add_argument("--all-eligible", action="store_true", help="Use all eligible records across all intents.")
+    parser.add_argument("--count-only", action="store_true", help="Report eligible rows without loading model weights.")
+    parser.add_argument("--resume", type=Path, help="Continue the same run from a saved Trainer checkpoint.")
     args = parser.parse_args()
     if min(args.train_per_intent, args.validation_per_intent, args.batch_size, args.gradient_accumulation) < 1:
         parser.error("Example counts, batch size, and gradient accumulation must be positive.")
-    if not torch.cuda.is_available():
+    if args.max_length < 1:
+        parser.error("The token limit must be positive.")
+    if not args.count_only and not torch.cuda.is_available():
         parser.error("QLoRA training needs a CUDA PyTorch runtime with an NVIDIA GPU.")
 
     manifest = json.loads((args.data_dir / "manifest.json").read_text(encoding="utf-8"))
@@ -117,15 +125,18 @@ def main():
     args.output_dir.mkdir(parents=True, exist_ok=True)
 
     set_seed(SEED)
-    max_length = 384
+    max_length = args.max_length
+    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
+    train, train_counts = sample_split(args.data_dir / "train.jsonl", tokenizer, max_length, args.train_per_intent, args.all_eligible)
+    validation, validation_counts = sample_split(
+        args.data_dir / "validation.jsonl", tokenizer, max_length, args.validation_per_intent, args.all_eligible,
+    )
+    if args.count_only:
+        print(json.dumps({"train": len(train), "validation": len(validation), "train_intents": train_counts}, indent=2))
+        return
     use_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
     dtype = torch.bfloat16 if use_bf16 else torch.float16
     gpu = torch.cuda.get_device_name(0)
-    tokenizer = AutoTokenizer.from_pretrained(MODEL_ID, revision=MODEL_REVISION)
-    train, train_counts = sample_split(args.data_dir / "train.jsonl", tokenizer, max_length, args.train_per_intent)
-    validation, validation_counts = sample_split(
-        args.data_dir / "validation.jsonl", tokenizer, max_length, args.validation_per_intent,
-    )
     print(f"CUDA: {gpu} | {dtype} | {len(train):,} train | {len(validation):,} validation", flush=True)
 
     model = prepare_model_for_kbit_training(load_quantized_model(dtype), use_gradient_checkpointing=False)
@@ -157,8 +168,10 @@ def main():
             bf16=use_bf16,
             fp16=not use_bf16,
             eval_strategy="epoch",
-            logging_steps=4,
-            save_strategy="no",
+            logging_steps=20 if args.all_eligible else 4,
+            save_strategy="steps" if args.all_eligible else "no",
+            save_steps=100,
+            save_total_limit=2,
             report_to="none",
             disable_tqdm=True,
             seed=SEED,
@@ -166,9 +179,14 @@ def main():
         ),
     )
     trainer.model.print_trainable_parameters()
-    initial_loss = trainer.evaluate(metric_key_prefix="initial")["initial_loss"]
+    initial_path = args.output_dir / "initial_validation.json"
+    if args.resume:
+        initial_loss = json.loads(initial_path.read_text(encoding="utf-8"))["initial_loss"]
+    else:
+        initial_loss = trainer.evaluate(metric_key_prefix="initial")["initial_loss"]
+        write_json(initial_path, {"initial_loss": initial_loss})
     started = perf_counter()
-    train_result = trainer.train()
+    train_result = trainer.train(resume_from_checkpoint=str(args.resume) if args.resume else None)
     training_seconds = perf_counter() - started
     final_eval = next(row for row in reversed(trainer.state.log_history) if "eval_loss" in row)
     losses = (initial_loss, final_eval["eval_loss"], train_result.training_loss)
@@ -178,7 +196,10 @@ def main():
     adapter_path = args.output_dir / "adapter"
     trainer.model.save_pretrained(adapter_path, safe_serialization=True)
     tokenizer.save_pretrained(adapter_path)
-    write_json(args.output_dir / "loss_history.json", trainer.state.log_history)
+    history = trainer.state.log_history
+    if not any("initial_loss" in row for row in history):
+        history = [{"step": 0, "initial_loss": initial_loss}, *history]
+    write_json(args.output_dir / "loss_history.json", history)
     summary = {
         "model": MODEL_ID,
         "model_revision": MODEL_REVISION,
@@ -191,6 +212,7 @@ def main():
         "validation_rows": len(validation),
         "train_intents": train_counts,
         "validation_intents": validation_counts,
+        "all_eligible": args.all_eligible,
         "max_length": max_length,
         "batch_size": args.batch_size,
         "gradient_accumulation": args.gradient_accumulation,
