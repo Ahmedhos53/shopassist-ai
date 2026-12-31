@@ -8,7 +8,7 @@ import streamlit as st
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTER = ROOT / "outputs" / "stage2" / "adapter"
+ADAPTERS = (ROOT / "outputs" / "scale" / "training" / "adapter", ROOT / "outputs" / "stage2" / "adapter")
 PROMPTS = {
     "Shop by budget": "Recommend wireless headphones under $90.",
     "Compare headphones": "Compare Orbit Quiet 220 and Orbit Quiet 440.",
@@ -128,8 +128,10 @@ def main(hosted=False):
         mode = "Catalog search"
         if not hosted:
             options["Qwen"] = None
-            if (ADAPTER / "adapter_config.json").is_file():
-                options["Fine-tuned Qwen"] = ADAPTER
+            adapter = next((path for path in ADAPTERS if (path / "adapter_model.safetensors").is_file()
+                            and (path / "adapter_config.json").is_file()), None)
+            if adapter is not None:
+                options["Fine-tuned Qwen"] = adapter
             mode = st.selectbox("Recommendation ranking", list(options))
         st.button("New conversation", icon=":material/add:", on_click=clear_chat, width="stretch")
 

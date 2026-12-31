@@ -155,7 +155,9 @@ def compare_plot(table, path):
         axis.grid(axis="y", alpha=0.2)
         axis.set_axisbelow(True)
     figure.suptitle("ShopAssist scale benchmark")
-    figure.savefig(path, dpi=160)
+    temporary = path.with_suffix(".png.tmp")
+    figure.savefig(temporary, format="png", dpi=160)
+    temporary.replace(path)
     plt.close(figure)
 
 

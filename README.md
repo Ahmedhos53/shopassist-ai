@@ -3,7 +3,7 @@
 ShopAssist AI is a university e-commerce assistant for the fictional Northloop store. It combines a QLoRA-tuned Qwen model, a structured catalog, MiniLM retrieval, persistent ChromaDB, and a Streamlit interface. The repository includes the four-way evaluation and its reviewed answers.
 
 - [Open the project notebook in Colab](https://colab.research.google.com/github/Ahmedhos53/shopassist-ai/blob/main/notebooks/ShopAssist_AI.ipynb)
-- [Download the verified QLoRA adapter and training records](https://github.com/Ahmedhos53/shopassist-ai/releases/download/v1.0.0/shopassist-stage2-results.zip). Extract the ZIP into `outputs/stage2/` to enable fine-tuned ranking locally.
+- [Download the expanded adapter and measured results](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v2.0.0). Extract `expanded-study.zip` into `outputs/scale/` to enable the expanded fine-tuned ranking option locally. The [original pilot adapter](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v1.0.0) remains available.
 - [Architecture diagram](docs/architecture.md) and [university discussion notes](docs/project-discussion.md)
 - [Stage 5 local chatbot setup](#stage-5--streamlit-chatbot) and [deployment setup](#stage-6--deployment)
 
@@ -120,7 +120,7 @@ The Stage 5 section of `notebooks/ShopAssist_AI.ipynb` contains the full interfa
 .\.venv\Scripts\python.exe -m streamlit run shopassist/app.py --server.address 127.0.0.1
 ```
 
-Open [the local chatbot](http://127.0.0.1:8501). Try **Compare headphones** for a cited specification table, **Shipping costs** for a policy answer, or type a question. The sidebar starts a new conversation and changes recommendation ranking. **Catalog search** defaults to vector order for quicker local use. Select **Qwen** to load the original model for ranking. **Fine-tuned Qwen** is available when the verified Stage 2 adapter is in `outputs/stage2/adapter/`. The first request that needs Qwen to rank several results can take longer while the weights load.
+Open [the local chatbot](http://127.0.0.1:8501). Try **Compare headphones** for a cited specification table, **Shipping costs** for a policy answer, or type a question. The sidebar starts a new conversation and changes recommendation ranking. **Catalog search** defaults to vector order for quicker local use. Select **Qwen** to load the original model for ranking. **Fine-tuned Qwen** uses the expanded adapter from `outputs/scale/training/adapter/` when present, with the Stage 2 adapter in `outputs/stage2/adapter/` available as a fallback. The first Qwen ranking request can take longer while weights load.
 
 The app uses Stage 3's sourced rendering. Qwen only ranks eligible product records. Stage 5 adds separate private-order routing, handles wording such as “no more than,” and keeps a shipping question with a subtotal on the policy path. The recorded Stage 4 scores use the earlier routing and generation protocol. A short budget follow-up can reuse the previous product category when the category is clear.
 
@@ -157,11 +157,20 @@ The scale-study version adds 10,000 public Amazon Berkeley Objects listings alon
 
 The separate [100-question benchmark](data/evaluation/scale_benchmark.json) covers price, weight, comparisons, budget recommendations, policies, missing listings, and private status requests. It uses a structured answer format so scores can be reproduced across 400 responses. It reports exact-value accuracy, valid answer format, incorrect concrete values, abstentions, evidence recall, citation rate, and batch-amortized generation time. These measures describe the new structured test and should be interpreted alongside the original free-text study. Model inputs never include benchmark answers or expected source IDs.
 
-The same notebook contains the import, index build, training, and evaluation commands. The expanded training mode uses all Bitext examples that pass the normalized split checks, template-placeholder filter, and 256-token limit. The eligibility audit found 11,377 training and 1,263 validation examples. The optimizer-step count, measured loss, and verified adapter are produced by the training run. While the scale study is in progress, the existing release continues to represent the original pilot.
+The same notebook contains the import, index build, training, and evaluation commands. The expanded QLoRA run used all **11,377 eligible Bitext training examples** after deduplication, placeholder filtering, and a 256-token limit. The RTX 3050 run used **712 optimizer steps** and took 2 hours 29 minutes including final evaluation. Loss on **1,263 held-out Bitext examples** went from **1.378 to 0.800**. The exported adapter was reloaded and verified before answering the 100-question store benchmark.
 
 The expanded catalog has 10,000 ABO rows, plus 12 original products and five policies. A fresh process reopened all 10,017 indexed records. The retrieval-only run found the required records on all 86 answerable questions with labeled evidence. This test includes many exact-SKU lookups and does not measure model answer accuracy; see [retrieval records](data/evaluation/recorded_scale_retrieval.json).
 
-To deploy the expanded catalog preview, sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and choose repository `Ahmedhos53/shopassist-ai`, branch `scale-study`, entry point `deploy/streamlit_app.py`, and Python 3.12. The preview uses the [prebuilt Chroma snapshot](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v2.0.0-catalog-preview) when its checksum and catalog revision match. It can rebuild from the public catalog if the snapshot is unavailable.
+| Configuration | Exact answer | Valid answer type | Incorrect concrete answer | Median batch time per answer |
+| --- | ---: | ---: | ---: | ---: |
+| Original Qwen | 10% | 85% | 75% | 0.886 s |
+| Fine-tuned Qwen | 3% | 60% | 57% | 1.439 s |
+| Original Qwen + RAG | 73% | 93% | 20% | 0.734 s |
+| Fine-tuned Qwen + RAG | 64% | 68% | 4% | 1.366 s |
+
+Original Qwen with RAG had the highest exact-answer score. The 4% rate for fine-tuned Qwen with RAG counts incorrect answers that could be parsed as a concrete value. Its lower valid-answer rate matters when comparing the two RAG variants. The benchmark contains many exact catalog lookups, and these figures are separate from the original 12-question free-text evaluation. [Scale predictions](data/evaluation/recorded_scale_predictions.json) · [Extended report and figures](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v2.0.0)
+
+To deploy the expanded app, sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and choose repository `Ahmedhos53/shopassist-ai`, branch `main`, entry point `deploy/streamlit_app.py`, and Python 3.12. The app uses the [prebuilt Chroma snapshot](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v2.0.0-catalog-preview) when its checksum and catalog revision match. It can rebuild from the public catalog if the snapshot is unavailable.
 
 ## Stage 1 completion checks
 
