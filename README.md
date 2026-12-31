@@ -159,6 +159,10 @@ The separate [100-question benchmark](data/evaluation/scale_benchmark.json) cove
 
 The same notebook contains the import, index build, training, and evaluation commands. The expanded training mode uses all Bitext examples that pass the normalized split checks, template-placeholder filter, and 256-token limit. The eligibility audit found 11,377 training and 1,263 validation examples. The optimizer-step count, measured loss, and verified adapter are produced by the training run. While the scale study is in progress, the existing release continues to represent the original pilot.
 
+The expanded catalog has 10,000 ABO rows, plus 12 original products and five policies. A fresh process reopened all 10,017 indexed records. The retrieval-only run found the required records on all 86 answerable questions with labeled evidence. This test includes many exact-SKU lookups and does not measure model answer accuracy; see [retrieval records](data/evaluation/recorded_scale_retrieval.json).
+
+To deploy the expanded catalog preview, sign in to [Streamlit Community Cloud](https://share.streamlit.io/) and choose repository `Ahmedhos53/shopassist-ai`, branch `scale-study`, entry point `deploy/streamlit_app.py`, and Python 3.12. The preview uses the [prebuilt Chroma snapshot](https://github.com/Ahmedhos53/shopassist-ai/releases/tag/v2.0.0-catalog-preview) when its checksum and catalog revision match. It can rebuild from the public catalog if the snapshot is unavailable.
+
 ## Stage 1 completion checks
 
 - The Windows virtual environment passes `pip check`.

@@ -18,6 +18,8 @@ flowchart TB
     Adapter --> Rank
     Rank --> View
     View --> Chat
+    ABO["Public ABO listing metadata"] --> Import["Normalize, deduplicate, and assign labeled demo prices"]
+    Import --> Catalog
     Heldout["Independent Northloop benchmark"] --> Eval["Four conditions · adapter and RAG toggled"]
     Base --> Eval
     Adapter --> Eval
@@ -34,3 +36,5 @@ flowchart TB
 | Four-way experiment | Stage 4 retrieval over the same fictional store | Greedy Qwen generation with the adapter and retrieved evidence toggled independently |
 
 The hosted build rebuilds its index from the checked-in store records if the host replaces its filesystem. It uses public model files and requires no API keys. The app has no connection to order records or payments.
+
+The expanded profile keeps the original store fixtures, adds selected ABO records, and writes to its own Chroma directory. It serializes index creation across processes. The hosted profile can restore a checksum-verified snapshot for the matching catalog. Expanded experiments use a frozen 100-question structured benchmark and a separate adapter trained on the full eligible Bitext split. The original pilot preserves its own benchmark and reviewed results.

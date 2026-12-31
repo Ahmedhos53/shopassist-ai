@@ -1,0 +1,725 @@
+[
+  {
+    "id": "L001",
+    "retrieved_ids": [
+      "ABO-B0792PHPPH"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L002",
+    "retrieved_ids": [
+      "ABO-B07Z6P7HZ7"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L003",
+    "retrieved_ids": [
+      "ABO-B08CGPV45W"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L004",
+    "retrieved_ids": [
+      "ABO-B00B4EIX28"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L005",
+    "retrieved_ids": [
+      "ABO-B084JG21L6"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L006",
+    "retrieved_ids": [
+      "ABO-B075WYGLHY"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L007",
+    "retrieved_ids": [
+      "ABO-B083V9WV3L"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L008",
+    "retrieved_ids": [
+      "ABO-B07QHKWJS3"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L009",
+    "retrieved_ids": [
+      "ABO-B07763W5NX"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L010",
+    "retrieved_ids": [
+      "ABO-B07SV1ZZJC"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L011",
+    "retrieved_ids": [
+      "ABO-B088MCQXWQ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L012",
+    "retrieved_ids": [
+      "ABO-B07CJFZVFH"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L013",
+    "retrieved_ids": [
+      "ABO-B000K8HHXA"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L014",
+    "retrieved_ids": [
+      "ABO-B074MGCMYY"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L015",
+    "retrieved_ids": [
+      "ABO-B07QJWY1RQ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L016",
+    "retrieved_ids": [
+      "ABO-B07JD3PQJR"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L017",
+    "retrieved_ids": [
+      "ABO-B07CGV6RYL"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L018",
+    "retrieved_ids": [
+      "ABO-B074MFTWL1"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L019",
+    "retrieved_ids": [
+      "ABO-B0764GCTY6"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L020",
+    "retrieved_ids": [
+      "ABO-B07HZ7TKQH"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L021",
+    "retrieved_ids": [
+      "ABO-B072ZMT5SD"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L022",
+    "retrieved_ids": [
+      "ABO-B0722SD7YF"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L023",
+    "retrieved_ids": [
+      "ABO-B07MWFGH6N"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L024",
+    "retrieved_ids": [
+      "ABO-B072KWRQSV"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L025",
+    "retrieved_ids": [
+      "ABO-B07YB9YTCM"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L026",
+    "retrieved_ids": [
+      "ABO-B073G8VWJ6"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L027",
+    "retrieved_ids": [
+      "ABO-B00FXW7W1A"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L028",
+    "retrieved_ids": [
+      "ABO-B087MSVM7S"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L029",
+    "retrieved_ids": [
+      "ABO-B075Z8628K"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L030",
+    "retrieved_ids": [
+      "ABO-B075MBS9PN"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L031",
+    "retrieved_ids": [
+      "ABO-B074VJYSKZ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L032",
+    "retrieved_ids": [
+      "ABO-B0748RG145"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L033",
+    "retrieved_ids": [
+      "ABO-B086WXPXKV"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L034",
+    "retrieved_ids": [
+      "ABO-B072Y2BXW4"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L035",
+    "retrieved_ids": [
+      "ABO-B082MVGP8T"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L036",
+    "retrieved_ids": [
+      "ABO-B087GGC7Z5"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L037",
+    "retrieved_ids": [
+      "ABO-B07QGSZ74B"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L038",
+    "retrieved_ids": [
+      "ABO-B071XF66SV"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L039",
+    "retrieved_ids": [
+      "ABO-B07T3SJ2SR"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L040",
+    "retrieved_ids": [
+      "ABO-B07HGC1QMJ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L041",
+    "retrieved_ids": [
+      "ABO-B00MRWAP5E"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L042",
+    "retrieved_ids": [
+      "ABO-B00K4RL06W"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L043",
+    "retrieved_ids": [
+      "ABO-B072JBND5P"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L044",
+    "retrieved_ids": [
+      "ABO-B074V3VNY8"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L045",
+    "retrieved_ids": [
+      "ABO-B07KR58KWQ",
+      "ABO-B07JLSNT7M"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L046",
+    "retrieved_ids": [
+      "ABO-B08DFP4743",
+      "ABO-B07B8NW6GG"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L047",
+    "retrieved_ids": [
+      "ABO-B00V5DGDUM",
+      "ABO-B07TN1X4D2"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L048",
+    "retrieved_ids": [
+      "ABO-B082XLN2ZK",
+      "ABO-B074H54MHX"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L049",
+    "retrieved_ids": [
+      "ABO-B07MPS5SDC",
+      "ABO-B06WGX4WF3"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L050",
+    "retrieved_ids": [
+      "ABO-B083VMNYLY",
+      "ABO-B07DBHGJ15"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L051",
+    "retrieved_ids": [
+      "ABO-B07L36BJX4",
+      "ABO-B086H7MYZK"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L052",
+    "retrieved_ids": [
+      "ABO-B075MBSBLT",
+      "ABO-B01MEEBCHA"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L053",
+    "retrieved_ids": [
+      "ABO-B014GCADRC",
+      "ABO-B078HZ4KYK"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L054",
+    "retrieved_ids": [
+      "ABO-B07DBDRHRP",
+      "ABO-B06X9WK5T6"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L055",
+    "retrieved_ids": [
+      "ABO-B0797BJZX4",
+      "ABO-B072V9XD8S"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L056",
+    "retrieved_ids": [
+      "ABO-B07MXCW2CD",
+      "ABO-B07CH7BYCZ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L057",
+    "retrieved_ids": [
+      "ABO-B07NQ7MMSN",
+      "ABO-B07MFBWSMR",
+      "ABO-B07MC9KFZQ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L058",
+    "retrieved_ids": [
+      "ABO-B07R49PG8T",
+      "ABO-B079PFX2SK",
+      "ABO-B07J49C4VC"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L059",
+    "retrieved_ids": [
+      "ABO-B07WV5LW2L",
+      "ABO-B086596K9X",
+      "ABO-B01C6P113G"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L060",
+    "retrieved_ids": [
+      "ABO-B082MCKMCB",
+      "ABO-B07ZQG3TGL",
+      "ABO-B082PFWPLK"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L061",
+    "retrieved_ids": [
+      "ABO-B07PFKYFY3",
+      "ABO-B074H7CC76",
+      "ABO-B07HGC1QMJ"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L062",
+    "retrieved_ids": [
+      "ABO-B079KR5MW4",
+      "ABO-B07YDWFWHD",
+      "ABO-B07TWNNG3R"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L063",
+    "retrieved_ids": [
+      "ABO-B074XZQTD9",
+      "ABO-B075M8YKM1",
+      "ABO-B075M8YKH3"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L064",
+    "retrieved_ids": [
+      "ABO-B07DVVKBRM",
+      "ABO-B0010SQEM4",
+      "ABO-B085FGZVYY"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L065",
+    "retrieved_ids": [
+      "ABO-B01LP0VBDI",
+      "ABO-B01LP0UQX4",
+      "ABO-B01MYQ9GPG"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L066",
+    "retrieved_ids": [
+      "ABO-B07P56B9R4",
+      "ABO-B07P1TL81Y",
+      "ABO-B07NZPFC51"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L067",
+    "retrieved_ids": [
+      "ABO-B07LH2YG63",
+      "ABO-B07LH3RWZN",
+      "ABO-B07LGSSC38"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L068",
+    "retrieved_ids": [
+      "ABO-B083VBFLDP",
+      "ABO-B07QK8S3BZ",
+      "ABO-B074Y5GYKM"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L069",
+    "retrieved_ids": [
+      "ABO-B07K1W2CBS",
+      "ABO-B07H88JBLF",
+      "ABO-B083VB3RB1"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L070",
+    "retrieved_ids": [
+      "ABO-B074H7CBRM",
+      "ABO-B07QLVH1T2",
+      "ABO-B083VB2L82"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L071",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L072",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L073",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L074",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L075",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L076",
+    "retrieved_ids": [
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L077",
+    "retrieved_ids": [
+      "policy-returns",
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L078",
+    "retrieved_ids": [
+      "policy-returns"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L079",
+    "retrieved_ids": [
+      "policy-returns"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L080",
+    "retrieved_ids": [
+      "policy-returns",
+      "policy-shipping"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L081",
+    "retrieved_ids": [
+      "policy-refunds"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L082",
+    "retrieved_ids": [
+      "policy-refunds"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L083",
+    "retrieved_ids": [
+      "policy-damage"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L084",
+    "retrieved_ids": [
+      "policy-damage",
+      "policy-support"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L085",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L086",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": 1.0
+  },
+  {
+    "id": "L087",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L088",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L089",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L090",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L091",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L092",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L093",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L094",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L095",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L096",
+    "retrieved_ids": [],
+    "recall": null
+  },
+  {
+    "id": "L097",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": null
+  },
+  {
+    "id": "L098",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": null
+  },
+  {
+    "id": "L099",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": null
+  },
+  {
+    "id": "L100",
+    "retrieved_ids": [
+      "policy-support"
+    ],
+    "recall": null
+  }
+]
