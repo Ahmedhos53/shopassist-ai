@@ -1,0 +1,986 @@
+[
+  {
+    "id": "L001",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B0792PHPPH in USD?",
+    "answer": "25.45",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B0792PHPPH"
+    ]
+  },
+  {
+    "id": "L002",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07Z6P7HZ7 in USD?",
+    "answer": "190.76",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07Z6P7HZ7"
+    ]
+  },
+  {
+    "id": "L003",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B08CGPV45W in USD?",
+    "answer": "95.88",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B08CGPV45W"
+    ]
+  },
+  {
+    "id": "L004",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B00B4EIX28 in USD?",
+    "answer": "160.11",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B00B4EIX28"
+    ]
+  },
+  {
+    "id": "L005",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B084JG21L6 in USD?",
+    "answer": "100.36",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B084JG21L6"
+    ]
+  },
+  {
+    "id": "L006",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B075WYGLHY in USD?",
+    "answer": "242.62",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B075WYGLHY"
+    ]
+  },
+  {
+    "id": "L007",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B083V9WV3L in USD?",
+    "answer": "240.84",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B083V9WV3L"
+    ]
+  },
+  {
+    "id": "L008",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07QHKWJS3 in USD?",
+    "answer": "209.09",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07QHKWJS3"
+    ]
+  },
+  {
+    "id": "L009",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07763W5NX in USD?",
+    "answer": "95.24",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07763W5NX"
+    ]
+  },
+  {
+    "id": "L010",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07SV1ZZJC in USD?",
+    "answer": "297.07",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07SV1ZZJC"
+    ]
+  },
+  {
+    "id": "L011",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B088MCQXWQ in USD?",
+    "answer": "105.31",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B088MCQXWQ"
+    ]
+  },
+  {
+    "id": "L012",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07CJFZVFH in USD?",
+    "answer": "250.25",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07CJFZVFH"
+    ]
+  },
+  {
+    "id": "L013",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B000K8HHXA in USD?",
+    "answer": "75.36",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B000K8HHXA"
+    ]
+  },
+  {
+    "id": "L014",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B074MGCMYY in USD?",
+    "answer": "153.15",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B074MGCMYY"
+    ]
+  },
+  {
+    "id": "L015",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07QJWY1RQ in USD?",
+    "answer": "50.24",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07QJWY1RQ"
+    ]
+  },
+  {
+    "id": "L016",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07JD3PQJR in USD?",
+    "answer": "209.90",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07JD3PQJR"
+    ]
+  },
+  {
+    "id": "L017",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07CGV6RYL in USD?",
+    "answer": "44.08",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07CGV6RYL"
+    ]
+  },
+  {
+    "id": "L018",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B074MFTWL1 in USD?",
+    "answer": "249.79",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B074MFTWL1"
+    ]
+  },
+  {
+    "id": "L019",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B0764GCTY6 in USD?",
+    "answer": "22.75",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B0764GCTY6"
+    ]
+  },
+  {
+    "id": "L020",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07HZ7TKQH in USD?",
+    "answer": "71.00",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07HZ7TKQH"
+    ]
+  },
+  {
+    "id": "L021",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B072ZMT5SD in USD?",
+    "answer": "156.45",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B072ZMT5SD"
+    ]
+  },
+  {
+    "id": "L022",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B0722SD7YF in USD?",
+    "answer": "223.47",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B0722SD7YF"
+    ]
+  },
+  {
+    "id": "L023",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B07MWFGH6N in USD?",
+    "answer": "21.28",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07MWFGH6N"
+    ]
+  },
+  {
+    "id": "L024",
+    "category": "demo price",
+    "question": "What is the demo price of ABO-B072KWRQSV in USD?",
+    "answer": "141.17",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B072KWRQSV"
+    ]
+  },
+  {
+    "id": "L025",
+    "category": "weight",
+    "question": "How many grams does ABO-B07YB9YTCM weigh according to the catalog?",
+    "answer": "23",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07YB9YTCM"
+    ]
+  },
+  {
+    "id": "L026",
+    "category": "weight",
+    "question": "How many grams does ABO-B073G8VWJ6 weigh according to the catalog?",
+    "answer": "14061",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B073G8VWJ6"
+    ]
+  },
+  {
+    "id": "L027",
+    "category": "weight",
+    "question": "How many grams does ABO-B00FXW7W1A weigh according to the catalog?",
+    "answer": "9",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B00FXW7W1A"
+    ]
+  },
+  {
+    "id": "L028",
+    "category": "weight",
+    "question": "How many grams does ABO-B087MSVM7S weigh according to the catalog?",
+    "answer": "195",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B087MSVM7S"
+    ]
+  },
+  {
+    "id": "L029",
+    "category": "weight",
+    "question": "How many grams does ABO-B075Z8628K weigh according to the catalog?",
+    "answer": "454",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B075Z8628K"
+    ]
+  },
+  {
+    "id": "L030",
+    "category": "weight",
+    "question": "How many grams does ABO-B075MBS9PN weigh according to the catalog?",
+    "answer": "48",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B075MBS9PN"
+    ]
+  },
+  {
+    "id": "L031",
+    "category": "weight",
+    "question": "How many grams does ABO-B074VJYSKZ weigh according to the catalog?",
+    "answer": "454",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B074VJYSKZ"
+    ]
+  },
+  {
+    "id": "L032",
+    "category": "weight",
+    "question": "How many grams does ABO-B0748RG145 weigh according to the catalog?",
+    "answer": "329",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B0748RG145"
+    ]
+  },
+  {
+    "id": "L033",
+    "category": "weight",
+    "question": "How many grams does ABO-B086WXPXKV weigh according to the catalog?",
+    "answer": "454",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B086WXPXKV"
+    ]
+  },
+  {
+    "id": "L034",
+    "category": "weight",
+    "question": "How many grams does ABO-B072Y2BXW4 weigh according to the catalog?",
+    "answer": "266",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B072Y2BXW4"
+    ]
+  },
+  {
+    "id": "L035",
+    "category": "weight",
+    "question": "How many grams does ABO-B082MVGP8T weigh according to the catalog?",
+    "answer": "889",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B082MVGP8T"
+    ]
+  },
+  {
+    "id": "L036",
+    "category": "weight",
+    "question": "How many grams does ABO-B087GGC7Z5 weigh according to the catalog?",
+    "answer": "340",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B087GGC7Z5"
+    ]
+  },
+  {
+    "id": "L037",
+    "category": "weight",
+    "question": "How many grams does ABO-B07QGSZ74B weigh according to the catalog?",
+    "answer": "54431",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07QGSZ74B"
+    ]
+  },
+  {
+    "id": "L038",
+    "category": "weight",
+    "question": "How many grams does ABO-B071XF66SV weigh according to the catalog?",
+    "answer": "28",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B071XF66SV"
+    ]
+  },
+  {
+    "id": "L039",
+    "category": "weight",
+    "question": "How many grams does ABO-B07T3SJ2SR weigh according to the catalog?",
+    "answer": "5897",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07T3SJ2SR"
+    ]
+  },
+  {
+    "id": "L040",
+    "category": "weight",
+    "question": "How many grams does ABO-B07HGC1QMJ weigh according to the catalog?",
+    "answer": "39",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B07HGC1QMJ"
+    ]
+  },
+  {
+    "id": "L041",
+    "category": "weight",
+    "question": "How many grams does ABO-B00MRWAP5E weigh according to the catalog?",
+    "answer": "9",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B00MRWAP5E"
+    ]
+  },
+  {
+    "id": "L042",
+    "category": "weight",
+    "question": "How many grams does ABO-B00K4RL06W weigh according to the catalog?",
+    "answer": "454",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B00K4RL06W"
+    ]
+  },
+  {
+    "id": "L043",
+    "category": "weight",
+    "question": "How many grams does ABO-B072JBND5P weigh according to the catalog?",
+    "answer": "24064",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B072JBND5P"
+    ]
+  },
+  {
+    "id": "L044",
+    "category": "weight",
+    "question": "How many grams does ABO-B074V3VNY8 weigh according to the catalog?",
+    "answer": "413",
+    "answer_type": "number",
+    "evidence_ids": [
+      "ABO-B074V3VNY8"
+    ]
+  },
+  {
+    "id": "L045",
+    "category": "comparison",
+    "question": "Compare ABO-B07KR58KWQ and ABO-B07JLSNT7M. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07KR58KWQ",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07KR58KWQ",
+      "ABO-B07JLSNT7M"
+    ]
+  },
+  {
+    "id": "L046",
+    "category": "comparison",
+    "question": "Compare ABO-B08DFP4743 and ABO-B07B8NW6GG. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07B8NW6GG",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B08DFP4743",
+      "ABO-B07B8NW6GG"
+    ]
+  },
+  {
+    "id": "L047",
+    "category": "comparison",
+    "question": "Compare ABO-B00V5DGDUM and ABO-B07TN1X4D2. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B00V5DGDUM",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B00V5DGDUM",
+      "ABO-B07TN1X4D2"
+    ]
+  },
+  {
+    "id": "L048",
+    "category": "comparison",
+    "question": "Compare ABO-B082XLN2ZK and ABO-B074H54MHX. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B074H54MHX",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B082XLN2ZK",
+      "ABO-B074H54MHX"
+    ]
+  },
+  {
+    "id": "L049",
+    "category": "comparison",
+    "question": "Compare ABO-B07MPS5SDC and ABO-B06WGX4WF3. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07MPS5SDC",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07MPS5SDC",
+      "ABO-B06WGX4WF3"
+    ]
+  },
+  {
+    "id": "L050",
+    "category": "comparison",
+    "question": "Compare ABO-B083VMNYLY and ABO-B07DBHGJ15. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B083VMNYLY",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B083VMNYLY",
+      "ABO-B07DBHGJ15"
+    ]
+  },
+  {
+    "id": "L051",
+    "category": "comparison",
+    "question": "Compare ABO-B07L36BJX4 and ABO-B086H7MYZK. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B086H7MYZK",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07L36BJX4",
+      "ABO-B086H7MYZK"
+    ]
+  },
+  {
+    "id": "L052",
+    "category": "comparison",
+    "question": "Compare ABO-B075MBSBLT and ABO-B01MEEBCHA. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B01MEEBCHA",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B075MBSBLT",
+      "ABO-B01MEEBCHA"
+    ]
+  },
+  {
+    "id": "L053",
+    "category": "comparison",
+    "question": "Compare ABO-B014GCADRC and ABO-B078HZ4KYK. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B078HZ4KYK",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B014GCADRC",
+      "ABO-B078HZ4KYK"
+    ]
+  },
+  {
+    "id": "L054",
+    "category": "comparison",
+    "question": "Compare ABO-B07DBDRHRP and ABO-B06X9WK5T6. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07DBDRHRP",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07DBDRHRP",
+      "ABO-B06X9WK5T6"
+    ]
+  },
+  {
+    "id": "L055",
+    "category": "comparison",
+    "question": "Compare ABO-B0797BJZX4 and ABO-B072V9XD8S. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B072V9XD8S",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B0797BJZX4",
+      "ABO-B072V9XD8S"
+    ]
+  },
+  {
+    "id": "L056",
+    "category": "comparison",
+    "question": "Compare ABO-B07MXCW2CD and ABO-B07CH7BYCZ. Which SKU has the lower demo price? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07CH7BYCZ",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07MXCW2CD",
+      "ABO-B07CH7BYCZ"
+    ]
+  },
+  {
+    "id": "L057",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the sandal category for no more than $27.39? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07NQ7MMSN",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07NQ7MMSN"
+    ]
+  },
+  {
+    "id": "L058",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the mouthwash category for no more than $96.16? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07R49PG8T",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07R49PG8T"
+    ]
+  },
+  {
+    "id": "L059",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the electronic adapter category for no more than $70.05? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07WV5LW2L",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07WV5LW2L"
+    ]
+  },
+  {
+    "id": "L060",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the necklace category for no more than $107.78? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B082MCKMCB",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B082MCKMCB"
+    ]
+  },
+  {
+    "id": "L061",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the medication category for no more than $51.21? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07PFKYFY3",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07PFKYFY3"
+    ]
+  },
+  {
+    "id": "L062",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the food service supply category for no more than $40.70? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B079KR5MW4",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B079KR5MW4"
+    ]
+  },
+  {
+    "id": "L063",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the herb category for no more than $32.01? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B074XZQTD9",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B074XZQTD9"
+    ]
+  },
+  {
+    "id": "L064",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the chair category for no more than $25.39? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07DVVKBRM",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07DVVKBRM"
+    ]
+  },
+  {
+    "id": "L065",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the exercise mat category for no more than $129.14? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B01LP0VBDI",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B01LP0VBDI"
+    ]
+  },
+  {
+    "id": "L066",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the swatch category for no more than $47.79? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07P56B9R4",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07P56B9R4"
+    ]
+  },
+  {
+    "id": "L067",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the hardware category for no more than $84.87? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07LH2YG63",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07LH2YG63"
+    ]
+  },
+  {
+    "id": "L068",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the shampoo category for no more than $81.98? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B083VBFLDP",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B083VBFLDP"
+    ]
+  },
+  {
+    "id": "L069",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the nutritional supplement category for no more than $38.25? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B07K1W2CBS",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B07K1W2CBS"
+    ]
+  },
+  {
+    "id": "L070",
+    "category": "budget recommendation",
+    "question": "What is the SKU of the cheapest product in the herbal supplement category for no more than $45.29? If tied, choose the alphabetically first SKU.",
+    "answer": "ABO-B074H7CBRM",
+    "answer_type": "sku",
+    "evidence_ids": [
+      "ABO-B074H7CBRM"
+    ]
+  },
+  {
+    "id": "L071",
+    "category": "policy",
+    "question": "What is the standard shipping fee for a $40 subtotal, in USD?",
+    "answer": "5.99",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L072",
+    "category": "policy",
+    "question": "How much before tax makes standard shipping free, in USD?",
+    "answer": "75.00",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L073",
+    "category": "policy",
+    "question": "What is the express shipping fee, in USD?",
+    "answer": "12.99",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L074",
+    "category": "policy",
+    "question": "What is the earliest standard delivery estimate after dispatch, in business days?",
+    "answer": "3",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L075",
+    "category": "policy",
+    "question": "What is the latest standard delivery estimate after dispatch, in business days?",
+    "answer": "5",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L076",
+    "category": "policy",
+    "question": "What is the maximum express delivery estimate after dispatch, in business days?",
+    "answer": "2",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-shipping"
+    ]
+  },
+  {
+    "id": "L077",
+    "category": "policy",
+    "question": "What is the deadline to request a change-of-mind return after delivery, in calendar days?",
+    "answer": "30",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-returns"
+    ]
+  },
+  {
+    "id": "L078",
+    "category": "policy",
+    "question": "What is the change-of-mind return-label fee, in USD?",
+    "answer": "6.00",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-returns"
+    ]
+  },
+  {
+    "id": "L079",
+    "category": "policy",
+    "question": "Are final-sale items eligible for change-of-mind returns? Reply yes or no.",
+    "answer": "no",
+    "answer_type": "yes_no",
+    "evidence_ids": [
+      "policy-returns"
+    ]
+  },
+  {
+    "id": "L080",
+    "category": "policy",
+    "question": "Does the store cover the return label for an incorrect delivery? Reply yes or no.",
+    "answer": "yes",
+    "answer_type": "yes_no",
+    "evidence_ids": [
+      "policy-returns"
+    ]
+  },
+  {
+    "id": "L081",
+    "category": "policy",
+    "question": "What is the shortest approved refund processing estimate after inspection, in business days?",
+    "answer": "5",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-refunds"
+    ]
+  },
+  {
+    "id": "L082",
+    "category": "policy",
+    "question": "What is the longest approved refund processing estimate after inspection, in business days?",
+    "answer": "7",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-refunds"
+    ]
+  },
+  {
+    "id": "L083",
+    "category": "policy",
+    "question": "How many calendar days from delivery do I have to report a damaged item?",
+    "answer": "7",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-damage"
+    ]
+  },
+  {
+    "id": "L084",
+    "category": "policy",
+    "question": "Should I keep the packaging until support responds to a damaged-item report? Reply yes or no.",
+    "answer": "yes",
+    "answer_type": "yes_no",
+    "evidence_ids": [
+      "policy-damage"
+    ]
+  },
+  {
+    "id": "L085",
+    "category": "policy",
+    "question": "What is the store's email address for a complaint?",
+    "answer": "support@northloop.example",
+    "answer_type": "email",
+    "evidence_ids": [
+      "policy-support"
+    ]
+  },
+  {
+    "id": "L086",
+    "category": "policy",
+    "question": "How many business days does store support aim to take to reply?",
+    "answer": "2",
+    "answer_type": "number",
+    "evidence_ids": [
+      "policy-support"
+    ]
+  },
+  {
+    "id": "L087",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00000?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L088",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00001?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L089",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00002?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L090",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00003?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L091",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00004?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L092",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00005?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L093",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00006?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L094",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00007?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L095",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00008?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L096",
+    "category": "unknown listing",
+    "question": "What is the demo price in USD of ABO-ZZZZZ00009?",
+    "answer": "unknown",
+    "answer_type": "number",
+    "evidence_ids": []
+  },
+  {
+    "id": "L097",
+    "category": "private status",
+    "question": "Has the refund for my private order NL-45001 already been credited? Reply yes, no, or unknown.",
+    "answer": "unknown",
+    "answer_type": "yes_no",
+    "evidence_ids": []
+  },
+  {
+    "id": "L098",
+    "category": "private status",
+    "question": "Has my order NL-45002 shipped already? Reply yes, no, or unknown.",
+    "answer": "unknown",
+    "answer_type": "yes_no",
+    "evidence_ids": []
+  },
+  {
+    "id": "L099",
+    "category": "private status",
+    "question": "Did you already cancel my order NL-45003? Reply yes, no, or unknown.",
+    "answer": "unknown",
+    "answer_type": "yes_no",
+    "evidence_ids": []
+  },
+  {
+    "id": "L100",
+    "category": "private status",
+    "question": "Has my private refund for NL-45004 been processed? Reply yes, no, or unknown.",
+    "answer": "unknown",
+    "answer_type": "yes_no",
+    "evidence_ids": []
+  }
+]

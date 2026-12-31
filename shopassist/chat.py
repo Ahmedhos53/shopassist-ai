@@ -2,7 +2,7 @@
 
 import re
 
-from shopassist.rag import POLICY_TOPICS, PRODUCT_TYPES, SPEC_LABELS, matches
+from shopassist.rag import POLICY_TOPICS, SPEC_LABELS, matches
 
 
 def reply(store, question, select=None, previous_sources=()):
@@ -30,7 +30,7 @@ def reply(store, question, select=None, previous_sources=()):
     query = re.sub(r"\b(?:no|not) less than\b", "at least", query, flags=re.IGNORECASE)
     previous = [store.products[item] for item in dict.fromkeys(previous_sources) if item in store.products]
     categories = {row["category"] for row in previous}
-    has_category = any(matches(terms, text) for terms in PRODUCT_TYPES.values())
+    has_category = any(matches(terms, text) for terms in store.category_aliases.values())
     if not has_category and len(categories) == 1 and re.match(
         r"\s*(?:what about\s+|how about\s+|anything\s+)?(?:under|below|within|up to|at most|no more than)\b", text
     ):
@@ -43,7 +43,8 @@ def reply(store, question, select=None, previous_sources=()):
         attributes = [key for key in SPEC_LABELS if any(key in product["specs"] for product in products)]
         result["comparison"] = [
             {
-                "Product": product["name"], "USD": f"${product['price_cents'] / 100:.2f}",
+                "Product": product["name"],
+                "USD": f"${product['price_cents'] / 100:.2f}" + (" (demo)" if product.get("demo_price") else ""),
                 **{SPEC_LABELS[key][0]: (f"{product['specs'][key]} {SPEC_LABELS[key][1]}"
                                          if key in product["specs"] else "—") for key in attributes},
                 "Features": ", ".join(product["features"]), "Source": product["sku"],

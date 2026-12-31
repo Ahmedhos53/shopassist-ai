@@ -151,6 +151,14 @@ A clean Linux Python 3.12 container with two CPUs and a 1.5 GiB memory limit pas
 
 [Architecture diagram](docs/architecture.md) · [University discussion notes](docs/project-discussion.md)
 
+## Expanded study
+
+The scale-study version adds 10,000 public Amazon Berkeley Objects listings alongside Northloop's original 12 products and five policies. The import selects English US-domain records, samples deterministically across product categories, and keeps upstream IDs. Any listed price on an imported product is a **fictional demo price**. See the [ABO attribution and license](docs/abo-attribution.md) and the [import manifest](data/store/catalog_abo_manifest.json).
+
+The separate [100-question benchmark](data/evaluation/scale_benchmark.json) covers price, weight, comparisons, budget recommendations, policies, missing listings, and private status requests. It uses a structured answer format so scores can be reproduced across 400 responses. It reports exact-value accuracy, valid answer format, incorrect concrete values, abstentions, evidence recall, citation rate, and batch-amortized generation time. These measures describe the new structured test and should be interpreted alongside the original free-text study. Model inputs never include benchmark answers or expected source IDs.
+
+The same notebook contains the import, index build, training, and evaluation commands. The expanded training mode uses all Bitext examples that pass the normalized split checks, template-placeholder filter, and 256-token limit. The eligibility audit found 11,377 training and 1,263 validation examples. The optimizer-step count, measured loss, and verified adapter are produced by the training run. While the scale study is in progress, the existing release continues to represent the original pilot.
+
 ## Stage 1 completion checks
 
 - The Windows virtual environment passes `pip check`.

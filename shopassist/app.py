@@ -54,15 +54,22 @@ def resources(hosted):
     from shopassist.rag import StoreRag
 
     store_dir, db_dir = ROOT / "data" / "store", ROOT / "data" / "chroma"
+    abo_path = store_dir / "catalog_abo.json"
+    abo_catalog = abo_path if abo_path.is_file() else None
+    if abo_catalog is not None:
+        db_dir = db_dir.with_name("chroma-scale")
     if hosted:
+        from shopassist.hosted_index import restore_index
         from shopassist.onnx_embeddings import OnnxMiniLM
 
-        return StoreRag(store_dir, db_dir, embedder=OnnxMiniLM()), Lock()
+        if abo_catalog is not None:
+            restore_index(db_dir, abo_catalog, ROOT / "deploy" / "scale-index.json")
+        return StoreRag(store_dir, db_dir, embedder=OnnxMiniLM(), abo_catalog=abo_catalog), Lock()
 
     import torch
 
     torch.set_num_threads(min(4, torch.get_num_threads()))
-    return StoreRag(store_dir, db_dir), Lock()
+    return StoreRag(store_dir, db_dir, abo_catalog=abo_catalog), Lock()
 
 
 @st.cache_resource(show_spinner=False, max_entries=1)
@@ -105,6 +112,8 @@ def display_turn(turn):
             with st.expander(f"Sources · {names}"):
                 for source in turn["sources"]:
                     st.markdown(f"**{source['title']}** · `{source['id']}`")
+                    if "url" in source:
+                        st.link_button("Original listing", source["url"])
 
 
 def main(hosted=False):

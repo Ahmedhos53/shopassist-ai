@@ -111,13 +111,18 @@ def main():
     parser.add_argument("--all-eligible", action="store_true", help="Use all eligible records across all intents.")
     parser.add_argument("--count-only", action="store_true", help="Report eligible rows without loading model weights.")
     parser.add_argument("--resume", type=Path, help="Continue the same run from a saved Trainer checkpoint.")
+    parser.add_argument("--cuda-memory-fraction", type=float, help="Cap PyTorch's CUDA allocator on a shared GPU.")
     args = parser.parse_args()
     if min(args.train_per_intent, args.validation_per_intent, args.batch_size, args.gradient_accumulation) < 1:
         parser.error("Example counts, batch size, and gradient accumulation must be positive.")
     if args.max_length < 1:
         parser.error("The token limit must be positive.")
+    if args.cuda_memory_fraction is not None and not 0 < args.cuda_memory_fraction <= 1:
+        parser.error("The CUDA memory fraction must be greater than zero and at most one.")
     if not args.count_only and not torch.cuda.is_available():
         parser.error("QLoRA training needs a CUDA PyTorch runtime with an NVIDIA GPU.")
+    if not args.count_only and args.cuda_memory_fraction is not None:
+        torch.cuda.set_per_process_memory_fraction(args.cuda_memory_fraction)
 
     manifest = json.loads((args.data_dir / "manifest.json").read_text(encoding="utf-8"))
     if manifest["revision"] != DATASET_REVISION or manifest["dataset"] != DATASET_ID:

@@ -4,6 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 /data/prepared/
 /data/chroma/
+/data/chroma-scale/
 /outputs/
 /shopassist-stage1.zip
 /shopassist-stage2.zip

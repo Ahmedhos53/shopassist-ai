@@ -1,6 +1,7 @@
 """Retrieve Northloop's store evidence and render answers with source IDs."""
 
 import argparse
+from collections import defaultdict
 from decimal import Decimal
 from hashlib import sha256
 import json
@@ -8,6 +9,7 @@ from pathlib import Path
 import re
 
 import chromadb
+from filelock import FileLock
 
 
 EMBEDDER = "sentence-transformers/all-MiniLM-L6-v2"
@@ -94,6 +96,10 @@ def product_constraints(question):
 
 def describe_product(row):
     specs = [f"{SPEC_LABELS[key][0]}: {value} {SPEC_LABELS[key][1]}" for key, value in row["specs"].items()]
+    if row.get("demo_price"):
+        facts = [row["description"], *specs, *row["features"]]
+        return (f"{row['name']} ({row['sku']}) — demo price ${row['price_cents'] / 100:.2f} USD. "
+                + "; ".join(fact.rstrip(".") for fact in facts) + ".")
     return (
         f"{row['name']} ({row['sku']}) — ${row['price_cents'] / 100:.2f} USD. "
         f"{row['description']} {'; '.join(specs)}. Features: {', '.join(row['features'])}."
@@ -119,25 +125,58 @@ class MiniLM:
 
 
 class StoreRag:
-    def __init__(self, store_dir, db_dir, embedder=None):
+    def __init__(self, store_dir, db_dir, embedder=None, abo_catalog=None):
         products = json.loads((store_dir / "catalog.json").read_text(encoding="utf-8"))
+        self.original_products = {row["sku"]: row for row in products}
+        if abo_catalog is not None:
+            products += json.loads(abo_catalog.read_text(encoding="utf-8"))
         policies = json.loads((store_dir / "policies.json").read_text(encoding="utf-8"))
         self.products = {row["sku"]: row for row in products}
+        if len(products) != len(self.products):
+            raise ValueError("Catalog contains duplicate product IDs.")
+        self.category_aliases = dict(PRODUCT_TYPES)
+        self.titles = defaultdict(list)
+        for row in products:
+            if row.get("dataset") == "ABO":
+                category = row["category"]
+                if category not in self.category_aliases:
+                    self.category_aliases[category] = re.escape(category) + ("" if category.endswith("s") else "s?")
+                words = tuple(re.findall(r"\w+", row["name"].casefold()))
+                if len(words) >= 3:
+                    self.titles[words].append(row["sku"])
+        self.title_lengths = sorted({len(words) for words in self.titles}, reverse=True)
         self.evidence = {
             **{row["sku"]: {"kind": "product", "title": row["name"], "text": describe_product(row)} for row in products},
             **{f"policy-{row['id']}": {"kind": "policy", "title": row["title"], "text": row["text"]} for row in policies},
         }
         embedding_version = getattr(embedder, "index_version", EMBEDDER_REVISION)
         fingerprint = sha256(json.dumps([embedding_version, self.evidence], sort_keys=True).encode()).hexdigest()[:16]
-        client = chromadb.PersistentClient(path=str(db_dir))
-        self.collection = client.get_or_create_collection(
-            name=f"northloop-{fingerprint}", embedding_function=None,
-            configuration={"hnsw": {"space": "cosine"}},
-        )
         self.embedder = MiniLM() if embedder is None else embedder
-        if self.collection.count() != len(self.evidence):
-            docs = [f"{row['title']}. {row['text']}" for row in self.evidence.values()]
-            self.collection.upsert(ids=list(self.evidence), documents=docs, embeddings=self.embedder(docs))
+        db_dir.mkdir(parents=True, exist_ok=True)
+        with FileLock(str(db_dir / ".shopassist-build.lock")):
+            client = chromadb.PersistentClient(path=str(db_dir))
+            self.collection = client.get_or_create_collection(
+                name=f"northloop-{fingerprint}", embedding_function=None,
+                configuration={"hnsw": {"space": "cosine"}},
+            )
+            if self.collection.count() != len(self.evidence):
+                indexed = set(self.collection.get(include=[])["ids"])
+                missing = [item for item in self.evidence if item not in indexed]
+                for start in range(0, len(missing), 64):
+                    ids = missing[start:start + 64]
+                    docs = [f"{self.evidence[item]['title']}. {self.evidence[item]['text']}" for item in ids]
+                    self.collection.upsert(ids=ids, documents=docs, embeddings=self.embedder(docs))
+
+    def named_products(self, text):
+        known = [sku for sku, row in self.original_products.items()
+                 if matches(re.escape(sku), text) or matches(re.escape(row["name"]), text)]
+        known.extend(item.upper() for item in re.findall(r"\babo-[a-z0-9]{10}\b", text)
+                     if item.upper() in self.products)
+        tokens = tuple(re.findall(r"\w+", text))
+        for length in self.title_lengths:
+            for start in range(len(tokens) - length + 1):
+                known.extend(self.titles.get(tokens[start:start + length], ()))
+        return list(dict.fromkeys(known))
 
     def retrieve(self, question, allowed, limit=3):
         if not allowed:
@@ -155,9 +194,10 @@ class StoreRag:
 
     def answer(self, question, select=None):
         text = re.sub(r"(?<=\d),(?=\d{3}\b)", "", question.casefold().strip())
-        known = [sku for sku, row in self.products.items()
-                 if matches(re.escape(sku), text) or matches(re.escape(row["name"]), text)]
-        categories = [name for name, terms in PRODUCT_TYPES.items() if matches(terms, text)]
+        known = self.named_products(text)
+        categories = [name for name, terms in self.category_aliases.items() if matches(terms, text)]
+        if self.titles and re.search(r"\babo-[a-z0-9]{10}\b", text) and not known:
+            return self.render([], [], "I couldn’t find that listing ID in the Northloop catalog.")
         topics = [key for key, terms in POLICY_TOPICS.items() if matches(terms, text)]
         if "damage" in topics and not matches(r"shipping|shipping costs?", text):
             topics = [topic for topic in topics if topic != "shipping"]
@@ -224,7 +264,11 @@ class StoreRag:
     def render(self, selected, retrieved, fallback=""):
         return {
             "answer": "\n\n".join(f"{self.evidence[item]['text']} [{item}]" for item in selected) or fallback,
-            "sources": [{"id": item, "title": self.evidence[item]["title"]} for item in selected],
+            "sources": [
+                {"id": item, "title": self.evidence[item]["title"],
+                 **({"url": self.products[item]["source_url"]} if "source_url" in self.products.get(item, {}) else {})}
+                for item in selected
+            ],
             "retrieved_ids": retrieved,
         }
 
@@ -262,10 +306,11 @@ def main():
     parser.add_argument("questions", nargs="+")
     parser.add_argument("--store-dir", type=Path, default=Path("data/store"))
     parser.add_argument("--db-dir", type=Path, default=Path("data/chroma"))
+    parser.add_argument("--abo-catalog", type=Path, help="Include normalized ABO listings in the index.")
     parser.add_argument("--adapter", type=Path, help="Optional Stage 2 adapter for recommendation ranking.")
     parser.add_argument("--retrieval-only", action="store_true", help="Use vector order without Qwen ranking.")
     args = parser.parse_args()
-    store = StoreRag(args.store_dir, args.db_dir)
+    store = StoreRag(args.store_dir, args.db_dir, abo_catalog=args.abo_catalog)
     select = None if args.retrieval_only else qwen_selector(args.adapter)
     for question in args.questions:
         print(json.dumps({"question": question, **store.answer(question, select)}, ensure_ascii=False), flush=True)
